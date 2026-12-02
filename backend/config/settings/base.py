@@ -37,3 +37,15 @@ REST_FRAMEWORK = {'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.IsAuthenticated'],
     'DEFAULT_AUTHENTICATION_CLASSES': ['rest_framework.authentication.SessionAuthentication']}
 SPECTACULAR_SETTINGS = {'TITLE': 'CommerceHub API', 'DESCRIPTION': 'Phase 1 foundation', 'VERSION': '1.0.0', 'SERVE_INCLUDE_SCHEMA': False}
+from datetime import timedelta
+INSTALLED_APPS += ['rest_framework_simplejwt.token_blacklist']
+REST_FRAMEWORK['DEFAULT_AUTHENTICATION_CLASSES'] = ['rest_framework_simplejwt.authentication.JWTAuthentication', 'rest_framework.authentication.SessionAuthentication']
+REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'] = {'auth': '20/min', 'reset': '5/min'}
+SIMPLE_JWT = {'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5), 'REFRESH_TOKEN_LIFETIME': timedelta(days=1), 'ROTATE_REFRESH_TOKENS': True, 'BLACKLIST_AFTER_ROTATION': True, 'CHECK_REVOKE_TOKEN': True}
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
+DEFAULT_FROM_EMAIL = 'commercehub@localhost'
+FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:3000')
+PASSWORD_RESET_TIMEOUT = 1800
+SPECTACULAR_SETTINGS.update({'DESCRIPTION': 'Phase 2 authentication and accounts', 'VERSION': '2.0.0'})
+REST_FRAMEWORK['DEFAULT_AUTHENTICATION_CLASSES'] = ['rest_framework_simplejwt.authentication.JWTAuthentication']
+SPECTACULAR_SETTINGS.update({'DESCRIPTION':'Phase 3 enterprise access control','VERSION':'3.0.0'})

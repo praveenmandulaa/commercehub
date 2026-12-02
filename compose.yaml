@@ -27,11 +27,18 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:8000:8000"
-    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"]
+    command: ["sh", "-c", "python manage.py migrate --noinput && python manage.py seed_roles && python manage.py runserver 0.0.0.0:8000"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/ready/', timeout=5)"]
       interval: 10s
       timeout: 8s
       retries: 10
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
 volumes:
   postgres_data:
